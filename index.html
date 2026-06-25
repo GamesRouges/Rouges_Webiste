@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       HEAD — Meta tags, fonts, and stylesheet links
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rouges Games — Nepal's first royalty-based game development studio. Building games, growing developers, delivering returns." />
+  <meta name="theme-color" content="#0a0a0f" />
+
+  <!-- Open Graph for social sharing -->
+  <meta property="og:title" content="Rouges Games" />
+  <meta property="og:description" content="Nepal's first royalty-based indie game development studio." />
+  <meta property="og:type" content="website" />
+
+  <title>Rouges Games — Nepal's First Royalty-Based Game Studio</title>
+
+  <!-- Google Fonts: Bebas Neue for display headings + DM Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- ── Stylesheets (loaded in order) ── -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION — Top fixed nav bar with logo + links
+       ============================================================ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner container">
+
+      <!-- Logo mark -->
+      <a href="#hero" class="nav__logo" aria-label="Rouges Games — home">
+        <img src="data:image/png;base64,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I25XxbLWjiSXYC6+UMx2qy2rTcDh8WznZiPnHeM+JLj5KI09xrYLi24sqHOq2u2hLJh5z1nazlcblXVdyrH1dbO6aZ+MuIA4dg3BUxptYXREu71qlX9ZqRi1Oq0vBRWM8e94WeHLqYylfJfcW0WpWwSO2Y6thi3/AEuLfdjxUUX1rnNcHNJa4HIIOCCrko7k0YawvJWVzC4jzi8/Ve03+u7NNa9QT4id8HqHmSFwG453lveDkY7lutX05tnJ9Zrc9uxM+XnXtPEHZcSD3F4HgtDNq7UcsAhddZg0DGWhrXcMesBn2rV1lbWVrmurKuoqXNGGmWQvIHZlUKEnjPQy1bULGm7h20Zf8qwspLam03ybzy4cjM0pcP0ZqGjrC7DGyBsn8J3H2FS7lYrYYXMttMGiWocKiqcOLsDZYD5HyCr1d9bV1FbUGeqldLKWhu0eoDA9gXrp5mpEa21edDT6tml95pp93SXvWF5ZNnoZwZq22lxwOex5ghbPlTppmarMvNv2Z4mFhxucQMYHbuUUje+ORskbi17SHNcDggjgVuqjV2o54hE+6zBoGMsDWHzaAUcXv3Irtr63/R07OtlNyUk0k+mMPLRteSWInVEpIIMdM8nPQdpo/FfL/pLUlZfK6qit21HLUPew8/GMtLjji7qUViqqmJ0joqiZjpPXLXkF2/O/r3711ZO1tZOc5z0pse7cmIajbOxhaVacntk5ZUkufnGXQktNoXUktQyOWibBG52HSOmYQ0deASStvbqenquUGvoaUtbC2kfTNLR0iMMJ3duVD47tdY4nRR3OtZG71mtncAe8ZWPTVE9NO2enmkhlactexxBHivHCTzllylqFjbOHoacsKSlLc03wzwWEu9/A7LjQ1dvqXU1ZA+GRpxhw493WFKNCUT7VUP1FdGupaOnjcIy8YdK8jGGjp6f/ADONczWepmRiMXRxA3b4mE+Zblai4V9bcJRLXVU1Q8DAMjicDs6l61KSwy1RuLGzrK4obpOPFKSSSfTLTeceSyLpVvr7lU1sgw6eR0hHVk8FjIiucjDznKcnKTy3xCIiFIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREB//Z" alt="Rouges Games logo" class="nav__logo-img" />
+        <span class="nav__logo-text">ROUGES<br><em>GAMES</em></span>
+      </a>
+
+      <!-- Desktop navigation links -->
+      <ul class="nav__links" role="list">
+        <li><a href="#games"  class="nav__link">Games</a></li>
+        <li><a href="#about"  class="nav__link">About</a></li>
+        <li><a href="#studio" class="nav__link">Studio</a></li>
+        <li><a href="#team"   class="nav__link">Team</a></li>
+        <li><a href="#contact" class="nav__link nav__link--cta">Get In Touch</a></li>
+      </ul>
+
+      <!-- Hamburger button (mobile only) -->
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile drawer menu -->
+    <div class="nav__drawer" id="navDrawer" aria-hidden="true">
+      <ul class="nav__drawer-links" role="list">
+        <li><a href="#games"   class="nav__drawer-link">Games</a></li>
+        <li><a href="#about"   class="nav__drawer-link">About</a></li>
+        <li><a href="#studio"  class="nav__drawer-link">Studio</a></li>
+        <li><a href="#team"    class="nav__drawer-link">Team</a></li>
+        <li><a href="#contact" class="nav__drawer-link">Get In Touch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO — Full-screen landing section with animated headline
+       ============================================================ -->
+  <section class="hero" id="hero">
+
+    <!-- Animated background grid / noise overlay -->
+    <div class="hero__bg-grid" aria-hidden="true"></div>
+    <div class="hero__noise"   aria-hidden="true"></div>
+
+    <!-- Floating glow orbs (pure CSS decoration) -->
+    <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+    <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+
+    <div class="hero__content container">
+
+      <!-- Eyebrow label -->
+      <p class="hero__eyebrow reveal-up">Nepal's First Royalty-Based Game Studio</p>
+
+      <!-- Main headline split into lines for staggered animation -->
+      <h1 class="hero__headline">
+        <span class="hero__line reveal-up" style="--delay:0.1s">BUILDING</span>
+        <span class="hero__line hero__line--accent reveal-up" style="--delay:0.2s">GAMES.</span>
+        <span class="hero__line reveal-up" style="--delay:0.3s">GROWING</span>
+        <span class="hero__line hero__line--outline reveal-up" style="--delay:0.4s">DEVELOPERS.</span>
+      </h1>
+
+      <!-- Sub-headline -->
+      <p class="hero__sub reveal-up" style="--delay:0.5s">
+        We ship real games and share the royalties with the developers who build them.
+        Based in Nepal. Remote-first. Open to the world.
+      </p>
+
+      <!-- CTA buttons -->
+      <div class="hero__ctas reveal-up" style="--delay:0.6s">
+        <a href="#games"   class="btn btn--primary">Play Our Games</a>
+        <a href="#about"   class="btn btn--ghost">Our Story</a>
+      </div>
+
+      <!-- Stat strip -->
+      <div class="hero__stats reveal-up" style="--delay:0.7s">
+        <div class="hero__stat">
+          <span class="hero__stat-num">3</span>
+          <span class="hero__stat-label">Games<br>Live / Beta</span>
+        </div>
+        <div class="hero__stat-divider" aria-hidden="true"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">June<br>2025</span>
+          <span class="hero__stat-label">Founded</span>
+        </div>
+        <div class="hero__stat-divider" aria-hidden="true"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">100%</span>
+          <span class="hero__stat-label">Remote<br>Nepal</span>
+        </div>
+        <div class="hero__stat-divider" aria-hidden="true"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">5–10%</span>
+          <span class="hero__stat-label">Royalty<br>Per Game</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll-down indicator -->
+    <a href="#games" class="hero__scroll-hint" aria-label="Scroll to games">
+      <span class="hero__scroll-arrow"></span>
+    </a>
+  </section>
+
+
+  <!-- ============================================================
+       GAMES — Cards for each released / beta title
+       ============================================================ -->
+  <section class="games" id="games">
+    <div class="container">
+
+      <div class="section-header reveal-up">
+        <span class="section-tag">Our Catalogue</span>
+        <h2 class="section-title">The Games We Ship</h2>
+        <p class="section-sub">Every title is a real, playable game — live on itch.io and growing.</p>
+      </div>
+
+      <!-- Games grid — 3 columns desktop, 1 column mobile -->
+      <div class="games__grid">
+
+        <!-- ── Game Card 1: Shooter ── -->
+        <article class="game-card reveal-up" style="--delay:0.1s">
+          <div class="game-card__badge game-card__badge--live">LIVE</div>
+          <div class="game-card__thumb">
+            <!-- Placeholder screenshot image using itch.io CDN -->
+            <img
+              src="https://img.itch.zone/aW1nLzI1MjI0MjkwLmpwZw==/original/R78CeO.jpg"
+              alt="Shooter game screenshot"
+              class="game-card__img"
+              loading="lazy"
+            />
+            <div class="game-card__overlay">
+              <a href="https://hrc-rouge.itch.io/shooter" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Play Free ↗</a>
+            </div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__meta">
+              <span class="game-card__genre">Action · FPS</span>
+              <span class="game-card__price">Free</span>
+            </div>
+            <h3 class="game-card__title">SHOOTER</h3>
+            <p class="game-card__desc">
+              Step into a futuristic training ground built to test your reflexes, aim, and consistency.
+              First-person sci-fi shooter with target-based levels focused on accuracy and skill.
+            </p>
+            <ul class="game-card__tags">
+              <li>Unreal Engine</li>
+              <li>First-Person</li>
+              <li>Windows</li>
+              <li>60-sec Timer</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ── Game Card 2: Fangs of the Broken ── -->
+        <article class="game-card reveal-up" style="--delay:0.2s">
+          <div class="game-card__badge game-card__badge--beta">BETA</div>
+          <div class="game-card__thumb game-card__thumb--placeholder game-card__thumb--fangs">
+            <div class="game-card__overlay">
+              <a href="https://hrc-rouge.itch.io/fangs-of-the-broken" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Free Beta ↗</a>
+            </div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__meta">
+              <span class="game-card__genre">Action · Narrative</span>
+              <span class="game-card__price">NPR 1,330</span>
+            </div>
+            <h3 class="game-card__title">FANGS OF<br>THE BROKEN</h3>
+            <p class="game-card__desc">
+              A short yet gripping action story where every choice cuts deep.
+              6-month dev cycle. Free beta live — drawing early community and wishlists.
+            </p>
+            <ul class="game-card__tags">
+              <li>Story-Driven</li>
+              <li>Action</li>
+              <li>v0.1 Beta</li>
+              <li>Windows</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ── Game Card 3: Beyond Boundaries ── -->
+        <article class="game-card reveal-up" style="--delay:0.3s">
+          <div class="game-card__badge game-card__badge--beta">BETA</div>
+          <div class="game-card__thumb game-card__thumb--placeholder game-card__thumb--beyond">
+            <div class="game-card__overlay">
+              <a href="https://hrc-rouge.itch.io/beyond-boundaries" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Try Beta ↗</a>
+            </div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__meta">
+              <span class="game-card__genre">Adventure · Endless</span>
+              <span class="game-card__price">NPR 399</span>
+            </div>
+            <h3 class="game-card__title">BEYOND<br>BOUNDARIES</h3>
+            <p class="game-card__desc">
+              Run, dodge, and push your limits in this cross-Universe endless adventure.
+              Accessible price point. Demonstrates our ability to run parallel projects.
+            </p>
+            <ul class="game-card__tags">
+              <li>Endless Runner</li>
+              <li>Adventure</li>
+              <li>v0.3 Beta</li>
+              <li>PC</li>
+            </ul>
+          </div>
+        </article>
+
+      </div><!-- /.games__grid -->
+
+      <!-- View all link -->
+      <div class="games__footer reveal-up">
+        <a href="https://hrc-rouge.itch.io" target="_blank" rel="noopener" class="btn btn--ghost">
+          View All on itch.io ↗
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT — Studio story and mission
+       ============================================================ -->
+  <section class="about" id="about">
+    <div class="container">
+
+      <div class="about__grid">
+
+        <!-- Left: large quote / story text -->
+        <div class="about__story reveal-left">
+          <span class="section-tag">Our Story</span>
+          <h2 class="section-title">We Built the Door<br><span class="text-accent">We Never Had.</span></h2>
+          <blockquote class="about__quote">
+            "When our founder started out, there were no game dev internships in Nepal. That forced him into graphic design — not game development. He never forgot that closed door."
+          </blockquote>
+          <p class="about__body">
+            No aspiring game developer in Nepal should have to pivot away from their dream
+            because there was nowhere to start. Rouges Games was built to change that —
+            one intern, one shipped game, one royalty cheque at a time.
+          </p>
+          <p class="about__body">
+            Founded in June 2025, we are Nepal's first royalty-sharing indie game studio.
+            We ship real games, pay real royalties, and build the careers the industry never offered.
+          </p>
+          <a href="#studio" class="btn btn--primary">How It Works</a>
+        </div>
+
+        <!-- Right: mission pillars -->
+        <div class="about__pillars reveal-right">
+          <div class="pillar">
+            <div class="pillar__icon" aria-hidden="true">🎮</div>
+            <h3 class="pillar__title">Ship Real Games</h3>
+            <p class="pillar__text">Every intern builds and ships a real, playable title — live on itch.io, Steam, and our own storefront.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar__icon" aria-hidden="true">💰</div>
+            <h3 class="pillar__title">Earn Real Royalties</h3>
+            <p class="pillar__text">Interns earn 5–10% royalty on net revenue — locked in by contract, paid monthly, forever after the internship ends.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar__icon" aria-hidden="true">🌏</div>
+            <h3 class="pillar__title">Grow Nepal's Industry</h3>
+            <p class="pillar__text">We're building the pipeline Nepal's game industry needs — keeping talent local and creating careers that didn't exist before.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar__icon" aria-hidden="true">🔒</div>
+            <h3 class="pillar__title">100% Remote</h3>
+            <p class="pillar__text">Fully remote across Nepal. No commute, no gatekeeping — just people who care about making great games.</p>
+          </div>
+        </div>
+
+      </div><!-- /.about__grid -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STUDIO — The internship program / royalty model
+       ============================================================ -->
+  <section class="studio" id="studio">
+    <div class="studio__bg-accent" aria-hidden="true"></div>
+    <div class="container">
+
+      <div class="section-header reveal-up">
+        <span class="section-tag">The Program</span>
+        <h2 class="section-title">6 Months. Your Game.<br>Your Royalties.</h2>
+        <p class="section-sub">A structured internship where you don't just learn — you build, ship, and earn.</p>
+      </div>
+
+      <!-- Timeline steps -->
+      <div class="timeline">
+
+        <div class="timeline__item reveal-up" style="--delay:0.05s">
+          <div class="timeline__marker"><span>01</span></div>
+          <div class="timeline__content">
+            <h3 class="timeline__title">Onboarding</h3>
+            <p class="timeline__text">Weeks 1–2. Tools, VPN, NAS access, team orientation, and workshops. Get set up and ready to create.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item reveal-up" style="--delay:0.1s">
+          <div class="timeline__marker"><span>02</span></div>
+          <div class="timeline__content">
+            <h3 class="timeline__title">Concept</h3>
+            <p class="timeline__text">Month 1. Design your game, pitch it to the executive team, get green-lit, and begin pre-production.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item reveal-up" style="--delay:0.15s">
+          <div class="timeline__marker"><span>03</span></div>
+          <div class="timeline__content">
+            <h3 class="timeline__title">Development</h3>
+            <p class="timeline__text">Months 2–4. Build your game with regular check-ins and executive feedback every step of the way.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item reveal-up" style="--delay:0.2s">
+          <div class="timeline__marker"><span>04</span></div>
+          <div class="timeline__content">
+            <h3 class="timeline__title">QA & Polish</h3>
+            <p class="timeline__text">Month 5. Our QA Lead plays every build, files bugs, and ensures nothing ships broken. Final polish pass.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item reveal-up" style="--delay:0.25s">
+          <div class="timeline__marker"><span>05</span></div>
+          <div class="timeline__content">
+            <h3 class="timeline__title">Launch</h3>
+            <p class="timeline__text">Month 6. Store page, trailer, and pricing. Our Content Creator markets your release across all channels.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item reveal-up" style="--delay:0.3s">
+          <div class="timeline__marker timeline__marker--gold"><span>∞</span></div>
+          <div class="timeline__content">
+            <h3 class="timeline__title">Earn — Forever</h3>
+            <p class="timeline__text">Game goes live. Monthly royalty reports. Revenue tracked and paid every month — for the lifetime of the game.</p>
+          </div>
+        </div>
+
+      </div><!-- /.timeline -->
+
+      <!-- Royalty terms strip -->
+      <div class="royalty-strip reveal-up">
+        <div class="royalty-strip__item">
+          <span class="royalty-strip__val">5–10%</span>
+          <span class="royalty-strip__label">Royalty on net revenue</span>
+        </div>
+        <div class="royalty-strip__item">
+          <span class="royalty-strip__val">Locked</span>
+          <span class="royalty-strip__label">Contract — cannot be reduced</span>
+        </div>
+        <div class="royalty-strip__item">
+          <span class="royalty-strip__val">Your Name</span>
+          <span class="royalty-strip__label">On the store page, always</span>
+        </div>
+        <div class="royalty-strip__item">
+          <span class="royalty-strip__val">Remote</span>
+          <span class="royalty-strip__label">Work from anywhere in Nepal</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TEAM — Core team member cards
+       ============================================================ -->
+  <section class="team" id="team">
+    <div class="container">
+
+      <div class="section-header reveal-up">
+        <span class="section-tag">The People</span>
+        <h2 class="section-title">Built by a Team<br>That Cares</h2>
+        <p class="section-sub">Lean, remote-first, and entirely built on Nepali talent.</p>
+      </div>
+
+      <div class="team__grid">
+
+        <!-- Team card template — repeated for each role -->
+        <div class="team-card reveal-up" style="--delay:0.05s">
+          <div class="team-card__avatar">GD</div>
+          <h3 class="team-card__role">Game Director</h3>
+          <p class="team-card__desc">Shapes intern concepts, green-lights games, and leads development direction. Creative and strategic decision-maker.</p>
+        </div>
+
+        <div class="team-card reveal-up" style="--delay:0.1s">
+          <div class="team-card__avatar">SW</div>
+          <h3 class="team-card__role">Story Writer</h3>
+          <p class="team-card__desc">Drives narrative design, mission writing, and dialogue. Ensures every title has a compelling story arc.</p>
+        </div>
+
+        <div class="team-card reveal-up" style="--delay:0.15s">
+          <div class="team-card__avatar">QL</div>
+          <h3 class="team-card__role">QA Lead</h3>
+          <p class="team-card__desc">Plays every build, files bugs, and ensures nothing ships broken. The studio's quality gatekeeper.</p>
+        </div>
+
+        <div class="team-card reveal-up" style="--delay:0.2s">
+          <div class="team-card__avatar">CC</div>
+          <h3 class="team-card__role">Content Creator</h3>
+          <p class="team-card__desc">Trailers, social media, and store-page marketing for every launch.</p>
+        </div>
+
+      </div><!-- /.team__grid -->
+
+      <!-- Remote note -->
+      <p class="team__remote-note reveal-up">
+        🌐 &nbsp;Fully remote across Nepal &nbsp;·&nbsp; Connected via Discord, NAS &amp; VPN &nbsp;·&nbsp; Hiring talent, not postcodes
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT — Social links + get-in-touch CTA
+       ============================================================ -->
+  <section class="contact" id="contact">
+    <div class="contact__glow" aria-hidden="true"></div>
+    <div class="container">
+
+      <div class="contact__inner reveal-up">
+        <span class="section-tag">Stay Connected</span>
+        <h2 class="section-title">Find Us &amp;<br>Play Our Games</h2>
+        <p class="contact__sub">
+          Website fully launching soon. In the meantime, follow our journey and
+          try our games on itch.io.
+        </p>
+
+        <!-- Social / platform links -->
+        <div class="contact__links">
+
+          <a href="https://hrc-rouge.itch.io" target="_blank" rel="noopener" class="contact__link">
+            <span class="contact__link-icon">🎮</span>
+            <span class="contact__link-text">
+              <strong>itch.io</strong>
+              <em>hrc-rouge.itch.io</em>
+            </span>
+          </a>
+
+          <a href="https://www.instagram.com/games_rouges/" target="_blank" rel="noopener" class="contact__link">
+            <span class="contact__link-icon">📸</span>
+            <span class="contact__link-text">
+              <strong>Instagram</strong>
+              <em>@games_rouges</em>
+            </span>
+          </a>
+
+          <a href="https://x.com/HrcRouge" target="_blank" rel="noopener" class="contact__link">
+            <span class="contact__link-icon">🐦</span>
+            <span class="contact__link-text">
+              <strong>Twitter / X</strong>
+              <em>@HrcRouge</em>
+            </span>
+          </a>
+
+        </div><!-- /.contact__links -->
+
+        <a href="https://hrc-rouge.itch.io" target="_blank" rel="noopener" class="btn btn--primary btn--lg">
+          Play Our Games on itch.io ↗
+        </a>
+
+      </div><!-- /.contact__inner -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER — Copyright, nav links, logo
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+
+        <!-- Footer logo -->
+        <div class="footer__brand">
+          <img src="data:image/png;base64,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I25XxbLWjiSXYC6+UMx2qy2rTcDh8WznZiPnHeM+JLj5KI09xrYLi24sqHOq2u2hLJh5z1nazlcblXVdyrH1dbO6aZ+MuIA4dg3BUxptYXREu71qlX9ZqRi1Oq0vBRWM8e94WeHLqYylfJfcW0WpWwSO2Y6thi3/AEuLfdjxUUX1rnNcHNJa4HIIOCCrko7k0YawvJWVzC4jzi8/Ve03+u7NNa9QT4id8HqHmSFwG453lveDkY7lutX05tnJ9Zrc9uxM+XnXtPEHZcSD3F4HgtDNq7UcsAhddZg0DGWhrXcMesBn2rV1lbWVrmurKuoqXNGGmWQvIHZlUKEnjPQy1bULGm7h20Zf8qwspLam03ybzy4cjM0pcP0ZqGjrC7DGyBsn8J3H2FS7lYrYYXMttMGiWocKiqcOLsDZYD5HyCr1d9bV1FbUGeqldLKWhu0eoDA9gXrp5mpEa21edDT6tml95pp93SXvWF5ZNnoZwZq22lxwOex5ghbPlTppmarMvNv2Z4mFhxucQMYHbuUUje+ORskbi17SHNcDggjgVuqjV2o54hE+6zBoGMsDWHzaAUcXv3Irtr63/R07OtlNyUk0k+mMPLRteSWInVEpIIMdM8nPQdpo/FfL/pLUlZfK6qit21HLUPew8/GMtLjji7qUViqqmJ0joqiZjpPXLXkF2/O/r3711ZO1tZOc5z0pse7cmIajbOxhaVacntk5ZUkufnGXQktNoXUktQyOWibBG52HSOmYQ0deASStvbqenquUGvoaUtbC2kfTNLR0iMMJ3duVD47tdY4nRR3OtZG71mtncAe8ZWPTVE9NO2enmkhlactexxBHivHCTzllylqFjbOHoacsKSlLc03wzwWEu9/A7LjQ1dvqXU1ZA+GRpxhw493WFKNCUT7VUP1FdGupaOnjcIy8YdK8jGGjp6f/ADONczWepmRiMXRxA3b4mE+Zblai4V9bcJRLXVU1Q8DAMjicDs6l61KSwy1RuLGzrK4obpOPFKSSSfTLTeceSyLpVvr7lU1sgw6eR0hHVk8FjIiucjDznKcnKTy3xCIiFIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREB//Z" alt="Rouges Games" class="footer__logo" />
+          <p class="footer__tagline">Building games.<br>Growing developers.<br>Delivering returns.</p>
+        </div>
+
+        <!-- Footer navigation columns -->
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <div class="footer__col">
+            <h4 class="footer__col-title">Games</h4>
+            <ul>
+              <li><a href="https://hrc-rouge.itch.io/shooter" target="_blank" rel="noopener">Shooter</a></li>
+              <li><a href="https://hrc-rouge.itch.io/fangs-of-the-broken" target="_blank" rel="noopener">Fangs of the Broken</a></li>
+              <li><a href="https://hrc-rouge.itch.io/beyond-boundaries" target="_blank" rel="noopener">Beyond Boundaries</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h4 class="footer__col-title">Studio</h4>
+            <ul>
+              <li><a href="#about">Our Story</a></li>
+              <li><a href="#studio">The Program</a></li>
+              <li><a href="#team">Team</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h4 class="footer__col-title">Connect</h4>
+            <ul>
+              <li><a href="https://hrc-rouge.itch.io" target="_blank" rel="noopener">itch.io</a></li>
+              <li><a href="https://www.instagram.com/games_rouges/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://twitter.com/HrcRouge" target="_blank" rel="noopener">Twitter / X</a></li>
+            </ul>
+          </div>
+        </nav>
+
+      </div><!-- /.footer__inner -->
+
+      <div class="footer__bottom">
+        <p>© 2025–2026 Rouges Games. Founded in Nepal. All rights reserved.</p>
+        <p class="footer__bottom-right">Website coming soon — full version in development.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS — JS files loaded at bottom for performance
+       ============================================================ -->
+  <script src="js/nav.js"></script>
+  <script src="js/scroll-reveal.js"></script>
+
+</body>
+</html>
